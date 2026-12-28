@@ -1,0 +1,71 @@
+{
+ "game": "Atlantis: The Lost Depths",
+ "entries": [
+  {
+   "id": 1,
+   "type": "Added",
+   "text": "The Imperial District: a market of salt, an archive, a great hall and a square that does not forgive.",
+   "time": 1798495494
+  },
+  {
+   "id": 2,
+   "type": "Added",
+   "text": "The Tide Palace, rebuilt room by room and furnished with thousands of corals, relics and traces of the people who lived there.",
+   "time": 1798495494
+  },
+  {
+   "id": 3,
+   "type": "Added",
+   "text": "A new boss fight in three phases against the Bronze Twins.",
+   "time": 1798495494
+  },
+  {
+   "id": 4,
+   "type": "Added",
+   "text": "Seven melee weapons, from the trident and the twin blades to heavy chains. There are no guns in these waters.",
+   "time": 1798495494
+  },
+  {
+   "id": 5,
+   "type": "Added",
+   "text": "Character creator with two bodies, new faces and new skin.",
+   "time": 1798495494
+  },
+  {
+   "id": 6,
+   "type": "Added",
+   "text": "Arenas that take part in the fight: in one court the tide itself turns against you.",
+   "time": 1798495494
+  },
+  {
+   "id": 7,
+   "type": "Changed",
+   "text": "Every weapon has a new grip: the hand rests on the handle and the fingers close around it.",
+   "time": 1798495494
+  },
+  {
+   "id": 8,
+   "type": "Changed",
+   "text": "Denser haze and light from above make the Imperial District feel truly underwater.",
+   "time": 1798495494
+  },
+  {
+   "id": 9,
+   "type": "Changed",
+   "text": "The Sunken Capital runs faster.",
+   "time": 1798495495
+  },
+  {
+   "id": 10,
+   "type": "Fixed",
+   "text": "Tables, chests and large jars now stop you instead of letting you swim through them.",
+   "time": 1798495495
+  },
+  {
+   "id": 11,
+   "type": "Fixed",
+   "text": "Hunters no longer get stuck between the rocks.",
+   "time": 1798495495
+  }
+ ]
+}
