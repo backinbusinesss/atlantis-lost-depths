@@ -41,7 +41,7 @@ img{display:block;max-width:100%;height:auto}
 .listen.on::before{border:0;width:11px;height:12px;background:currentColor}
 .listen:hover{background:#ffdf9f}
 
-.home section:not(.hero,.descent){padding:clamp(72px,12vh,150px) var(--edge)}
+.home section:not(.hero,.descent,.lair){padding:clamp(72px,12vh,150px) var(--edge)}
 .premise{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(32px,6vw,110px)}
 .big{font-size:clamp(1.3rem,2.3vw,2.05rem);line-height:1.42;max-width:32em}
 .glance{margin-top:34px}
@@ -70,27 +70,35 @@ dt{color:var(--lamp)}
 .arms{background:var(--salt);color:var(--ink)}
 .rack{display:flex;gap:clamp(16px,2vw,30px);overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(-1*var(--edge));padding:0 var(--edge) 22px;scroll-padding:var(--edge);scrollbar-color:var(--bronze) transparent}
 .rack li{flex:0 0 min(84vw,620px);scroll-snap-align:start}
-.rack a,.bosses a,.foes a{text-decoration:none;display:block}
+.rack a{text-decoration:none;display:block}
 .rack img{aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:18px}
 .rack p{margin-top:8px}.rack a:hover h3{color:var(--bronze)}
 
-.bosses{background:var(--salt);color:var(--ink);padding-top:0!important}
-.bosses ol{display:grid;gap:clamp(30px,5vh,56px)}
-.bosses a{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:4px clamp(20px,3.4vw,60px)}
-.bosses .face{grid-row:1/3;overflow:hidden}
-.bosses li:nth-child(even) a{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
-.bosses li:nth-child(even) .face{order:0;grid-column:2}
-.bosses li:nth-child(even) h3,.bosses li:nth-child(even) p{grid-column:1}
-.bosses li:nth-child(even) h3{grid-row:1}.bosses li:nth-child(even) p{grid-row:2}
-.bosses img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.bosses h3{align-self:end;font-size:clamp(1.7rem,3.2vw,2.9rem)}
-.bosses a:hover h3{color:var(--bronze)}
+/* ---- home: the bosses, one at a time on the whole screen */
+.lair{height:calc(100svh + var(--n)*42vh);background:var(--deep)}
+.den{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(86px,13vh,130px) var(--edge) clamp(36px,7vh,70px)}
+.den img,.sea{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.den img{opacity:0;transition:opacity .5s;pointer-events:none}.den .now img{opacity:1}
+.sea{opacity:0;transition:opacity .6s}.sea.alive{opacity:1}
+.den::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgb(4 24 33/.9),rgb(4 24 33/.45) 38%,rgb(4 24 33/0) 66%),linear-gradient(0deg,rgb(4 24 33/.85),rgb(4 24 33/0) 38%)}
+.say,.den h3,.den li p{position:relative;z-index:3}
+.say{max-width:34rem;pointer-events:none}.say h2{font-size:clamp(1.7rem,2.6vw,2.4rem);color:var(--lamp)}.say p{margin-top:10px}
+.den ol{pointer-events:none}
+.den li a{text-decoration:none;pointer-events:auto;display:inline-block}
+.den h3{font-size:clamp(1.8rem,min(4.3vw,7vh),4.4rem);padding:.09em 0;color:rgb(228 238 236/.62);transition:color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.den .now h3{color:var(--salt);transform:translateX(.42em)}
+.den li p{position:absolute;right:var(--edge);bottom:clamp(36px,7vh,70px);width:min(36ch,34vw);font-size:1.15rem;visibility:hidden}
+.den .now p{visibility:visible}
 
-.foes{background:linear-gradient(var(--shoal),var(--water) 85%)}
-.foes ul{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.2vw,20px)}
-.foes img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.foes span{display:block;padding:10px 0 14px;line-height:1.3}
-.foes a:hover span{color:var(--lamp)}
+/* ---- home: the creatures, seen only where the lamp falls */
+.cave{background:#041a24;padding-left:0!important;padding-right:0!important;padding-bottom:0!important}
+.cave .head{padding:0 var(--edge)}
+.cave ul{position:relative;display:grid;grid-template-columns:repeat(5,1fr);--x:30%;--y:34%}
+.cave ul::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle clamp(280px,30vw,560px) at var(--x) var(--y),rgb(255 205 120/.14),rgb(4 26 36/.04) 40%,rgb(4 26 36/.93))}
+.cave a{display:block;position:relative;text-decoration:none}
+.cave img{filter:brightness(1.5) contrast(1.05);width:100%;aspect-ratio:4/5;object-fit:cover}
+.cave span{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:18px clamp(12px,1.4vw,24px);font:400 clamp(1.15rem,1.7vw,1.7rem)/1.15 Tidewrought,serif}
+.cave a:hover span,.cave a:focus-visible span{color:var(--lamp)}
 
 /* ---- pictures */
 .shots{display:flex;flex-wrap:wrap;gap:14px}
@@ -157,6 +165,13 @@ tbody tr+tr>*{border-top:1px solid rgb(10 44 56/.2)}
 .turn a{text-decoration:none}.turn a:last-child{text-align:right}
 .turn small{display:block;font:500 .92rem Zen,sans-serif;margin-bottom:4px}
 
+article>.card+h2,article>h2:first-child{margin-top:0}
+.face{position:relative;height:min(78svh,820px);min-height:440px;overflow:hidden;display:flex;align-items:flex-end;background:var(--deep);color:var(--salt)}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;view-transition-name:face}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(4 24 33/.94),rgb(4 24 33/.5) 32%,rgb(4 24 33/0) 66%)}
+.face div{position:relative;z-index:1;padding:0 var(--edge) clamp(28px,6vh,60px)}
+.face h1{font-size:clamp(2.8rem,8.6vw,8rem)}.face .lead{font-size:clamp(1.1rem,1.7vw,1.4rem);line-height:1.5;margin-top:14px;max-width:46ch}
+
 /* ---- gallery and development */
 .hall,.log{padding:clamp(22px,4vh,44px) var(--edge)}
 .hall h2,.log h2{font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:22px}
@@ -177,12 +192,19 @@ tbody tr+tr>*{border-top:1px solid rgb(10 44 56/.2)}
 .view .back{grid-column:1;grid-row:1}.view .on{grid-column:3;grid-row:1}
 .view .shut{position:absolute;right:10px;top:8px;width:48px;height:48px}
 
+@view-transition{navigation:auto}
+::view-transition-group(face){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+::view-transition-old(face),::view-transition-new(face){height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+@keyframes sink{from{scale:1.16}to{scale:1}}
+.fall img{animation:sink linear both;animation-timeline:view(block);animation-range:entry 0% cover 60%}
+}}
 @media (max-width:999px){
 .sheet{grid-template-columns:minmax(0,1fr);gap:22px}
 .side{position:static;max-height:none;background:#fff;padding:12px 16px}
 .side summary{display:block;cursor:pointer;font-weight:700;padding:4px 0}
 .side>ul{columns:2;padding-top:12px}.side>ul>li{break-inside:avoid}
-.foes ul{grid-template-columns:repeat(3,1fr)}
+.cave ul{grid-template-columns:repeat(3,1fr)}.cave li:last-child:nth-child(3n+1){grid-column:1/-1}.cave li:last-child:nth-child(3n+1) img{aspect-ratio:2/1}
 .water{grid-template-columns:1fr 1fr}.water div:nth-child(n){margin-top:0}
 }
 @media (max-width:760px){
@@ -194,8 +216,18 @@ tbody tr+tr>*{border-top:1px solid rgb(10 44 56/.2)}
 .hero h1{font-size:clamp(2.7rem,14vw,4.6rem)}
 .listen{position:static;margin-top:24px}
 .hero .words{padding-bottom:112px}
-.bosses li:nth-child(n) a{display:block}.bosses h3{margin-top:14px}
-.foes ul{grid-template-columns:1fr 1fr}
+.lair{height:auto}
+.den{position:static;height:auto;min-height:0;display:block;padding:64px 0 0}
+.den::before,.den .sea{display:none}
+.say{padding:0 var(--edge) 26px}
+.den ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;pointer-events:auto}
+.den li{flex:0 0 100%;scroll-snap-align:center;position:relative;height:76svh}
+.den li a{display:block;height:100%}
+.den img{opacity:1}
+.den li a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(4 24 33/.94),rgb(4 24 33/0) 60%)}
+.den li h3,.den .now h3{position:absolute;left:var(--edge);right:var(--edge);bottom:138px;font-size:2.3rem;color:var(--salt);transform:none}
+.den li p{visibility:visible;left:var(--edge);right:var(--edge);width:auto;top:calc(100% - 128px);bottom:auto;font-size:1.02rem;line-height:1.45}
+.cave ul{grid-template-columns:1fr 1fr}.cave li:last-child:nth-child(3n+1){grid-column:auto}.cave li:last-child:nth-child(3n+1) img{aspect-ratio:4/5}.cave ul::after{background:radial-gradient(circle 62vw at var(--x) var(--y),rgb(255 205 120/.06),rgb(4 26 36/.1) 50%,rgb(4 26 36/.9))}
 .card{float:none;width:auto;margin:0 0 20px}
 .side>ul{columns:1}
 .shots .shot{flex:1 0 100%;max-width:none}
@@ -204,4 +236,4 @@ tbody tr+tr>*{border-top:1px solid rgb(10 44 56/.2)}
 th,td{padding-right:12px}
 .view[open]{grid-template-columns:44px minmax(0,1fr) 44px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}}
