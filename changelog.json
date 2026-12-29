@@ -66,6 +66,12 @@
    "type": "Fixed",
    "text": "Hunters no longer get stuck between the rocks.",
    "time": 1798495495
+  },
+  {
+   "id": 12,
+   "type": "Changed",
+   "text": "The flash on a blow is softer, so armour and creatures no longer turn white when they are hit.",
+   "time": 1798559721
   }
  ]
 }
