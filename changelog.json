@@ -72,6 +72,84 @@
    "type": "Changed",
    "text": "The flash on a blow is softer, so armour and creatures no longer turn white when they are hit.",
    "time": 1798559721
+  },
+  {
+   "id": 13,
+   "type": "Added",
+   "text": "The Lancer of the Coral Road: a seahorse knight that salutes, lowers its lance and charges. Step off the line, or let a wall catch the lance.",
+   "time": 1798630417
+  },
+  {
+   "id": 14,
+   "type": "Added",
+   "text": "The Fan Lionfish drives you against the rocks with its venomous fan. Strike from below, where the fins do not cover it.",
+   "time": 1798630417
+  },
+  {
+   "id": 15,
+   "type": "Added",
+   "text": "The Guard Nautilus patrols the Sunken Capital inside an armoured shell.",
+   "time": 1798630417
+  },
+  {
+   "id": 16,
+   "type": "Added",
+   "text": "The Glazed Scribe, the first enemy of the dry places: a body of painted tiles, chains on its legs, and a fight on foot.",
+   "time": 1798630417
+  },
+  {
+   "id": 17,
+   "type": "Added",
+   "text": "Three more creatures are sculpted and now enter testing: the Crucible Star, which walks on ceilings with molten bronze in its belly, the Cabin Octopus, which steals your lamp, and the Ghost Net.",
+   "time": 1798630417
+  },
+  {
+   "id": 18,
+   "type": "Added",
+   "text": "A new boss has its final model and moves: the Silt Serpent, a hooded giant seventy metres long. Its fight comes later.",
+   "time": 1798630417
+  },
+  {
+   "id": 19,
+   "type": "Added",
+   "text": "The first great dry hall is built: glazed tiles, shelves of jars, chains of clay seals, and something red behind the walls. It opens in a coming build.",
+   "time": 1798630417
+  },
+  {
+   "id": 20,
+   "type": "Added",
+   "text": "The open sea now has a border without walls: beyond the Coral Road and the Sunken Capital a growing current carries you back.",
+   "time": 1798630417
+  },
+  {
+   "id": 21,
+   "type": "Changed",
+   "text": "The water of the locks was remade: it pours, foams and drains around you as the room dries.",
+   "time": 1798630417
+  },
+  {
+   "id": 22,
+   "type": "Changed",
+   "text": "The Trident in the seal of the Sunken Capital has a new, far more detailed model.",
+   "time": 1798630417
+  },
+  {
+   "id": 23,
+   "type": "Changed",
+   "text": "The official website has a completely new design.",
+   "time": 1798630417
+  },
+  {
+   "id": 24,
+   "type": "Fixed",
+   "text": "Two hollows in the rock of the Sunken Capital no longer trap swimmers.",
+   "time": 1798630417
+  },
+  {
+   "id": 25,
+   "type": "Known Issues",
+   "text": "Movement and combat are being tuned right now: swimming, dodging and blocking will answer faster in a coming build.",
+   "time": 1798630417
   }
  ]
 }
