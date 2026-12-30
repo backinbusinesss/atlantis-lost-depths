@@ -547,3 +547,187 @@ if (views.length) {
     change(v.querySelector("img"), image, () => { show(list.indexOf(v)); box.showModal(); });
   }));
 }
+
+/* ======================================================================================================
+   Abyss edition: the first breath, the snow in the water, the lamp in the hand, the sounding line and the tilt of the weapons.
+   ====================================================================================================== */
+(() => {
+  const root = document.documentElement, fine = matchMedia("(hover: hover) and (pointer: fine)"), hero = document.querySelector(".hero");
+  const arrive = () => root.classList.add("arrived");
+  setTimeout(arrive, 5200);                                                // whatever happens, the title is never left in the dark
+
+  /* The title: every letter comes up out of the water, one after the other. Readers of the screen hear the title whole. */
+  const h1 = hero && hero.querySelector("h1");
+  if (h1) {
+    let i = 0;
+    h1.setAttribute("aria-label", h1.textContent);
+    h1.innerHTML = h1.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) ? " " : `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="c" style="--i:${i++}">${c}</span>`).join("")}</span>`).join("");
+  }
+
+  /* The first breath: once a visit, black water, the line of the hydrophone and the sentence above the title; then the sea opens. Any key or click goes straight in. */
+  if (hero && !still.matches && !sessionStorage.getItem("breath")) {
+    sessionStorage.setItem("breath", "1");
+    const curtain = document.createElement("div"), line = document.createElement("canvas"), words = document.createElement("p"), hint = document.createElement("small");
+    curtain.className = "curtain";
+    curtain.setAttribute("aria-hidden", "true");
+    words.textContent = hero.querySelector(".before")?.textContent || "";
+    hint.textContent = root.lang === "en" ? "Click to dive" : "Clicca per scendere";
+    curtain.append(line, words, hint);
+    document.body.append(curtain);
+    root.classList.add("held");
+    const pen = line.getContext("2d"), born = performance.now();
+    let gone = false;
+    const draw = now => {
+      if (gone) return;
+      const r = Math.min(devicePixelRatio || 1, 2), w = line.width = line.clientWidth * r, h = line.height = line.clientHeight * r, t = (now - born) / 1000;
+      const swell = Math.min(1, Math.max(0, (t - 1.1) / 1.2));
+      pen.clearRect(0, 0, w, h);
+      pen.lineWidth = 2 * r;
+      pen.strokeStyle = "#f1c777";
+      pen.shadowColor = "rgba(241,199,119,.8)";
+      pen.shadowBlur = 14 * r;
+      pen.beginPath();
+      for (let x = 0; x <= w; x += 3) {
+        const s = x / w, hump = Math.exp(-((s - .5) ** 2) / .03);
+        const y = h / 2 + h * .36 * swell * hump * (Math.sin(s * 90 - t * 6) * .6 + Math.sin(s * 37 + t * 3) * .4);
+        x ? pen.lineTo(x, y) : pen.moveTo(x, y);
+      }
+      pen.globalAlpha = Math.min(1, t / .6);
+      pen.stroke();
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+    const open = () => {
+      if (gone || curtain.classList.contains("open")) return;
+      curtain.classList.add("open");
+      root.classList.remove("held");
+      arrive();
+      if (typeof sea !== "undefined" && sea) sea.ring([.5, .42], 1.6);
+      setTimeout(() => { gone = true; curtain.remove(); }, 1600);
+    };
+    setTimeout(() => curtain.classList.add("speak"), 350);
+    setTimeout(open, 3300);
+    curtain.addEventListener("click", open);
+    addEventListener("keydown", open, { once: true });
+    addEventListener("wheel", open, { once: true, passive: true });
+    addEventListener("touchstart", open, { once: true, passive: true });
+  } else requestAnimationFrame(() => requestAnimationFrame(arrive));
+
+  /* The premise is read by the lamp: the words light up as they rise through the middle of the screen. */
+  const tale = document.querySelector(".premise .tale");
+  let words = [];
+  if (tale) {
+    tale.innerHTML = tale.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span class="x">${w}</span>`).join("");
+    words = [...tale.querySelectorAll(".x")];
+  }
+
+  /* The sounding line follows the page down and names the part one is in. */
+  const parts = [...document.querySelectorAll("main > section")].filter(s => s.querySelector("h2"));
+  let sound = null, label = null;
+  if (parts.length > 2) {
+    sound = document.createElement("div");
+    sound.className = "sound";
+    sound.setAttribute("aria-hidden", "true");
+    label = document.createElement("span");
+    sound.append(document.createElement("i"), label);
+    document.body.append(sound);
+  }
+
+  let lastY = scrollY, speed = 0;
+  const onScroll = () => {
+    const y = scrollY, tall = innerHeight, all = Math.max(1, document.documentElement.scrollHeight - tall);
+    if (hero) hero.style.setProperty("--hy", Math.min(1, Math.max(0, y / hero.offsetHeight)).toFixed(3));
+    if (words.length) {
+      const r = tale.getBoundingClientRect(), p = Math.min(1, Math.max(0, (tall * .82 - r.top) / (r.height + tall * .35)));
+      const upTo = Math.round(p * words.length * 1.05);
+      words.forEach((w, i) => w.classList.toggle("read", i < upTo));
+    }
+    if (sound) {
+      sound.style.setProperty("--d", (y / all).toFixed(4));
+      sound.classList.toggle("on", y > tall * .6);
+      let here = null;
+      for (const s of parts) if (s.getBoundingClientRect().top < tall * .5) here = s;
+      const name = here ? here.querySelector("h2").textContent : "";
+      if (label.textContent !== name) label.textContent = name;
+    }
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  /* The lamp in the hand: a warm light that follows the pointer over the whole page. */
+  let lamp = null, lx = innerWidth / 2, ly = innerHeight / 2, tx = lx, ty = ly;
+  if (fine.matches && !still.matches) {
+    lamp = document.createElement("div");
+    lamp.className = "lampglow";
+    lamp.setAttribute("aria-hidden", "true");
+    document.body.append(lamp);
+    addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; lamp.classList.add("on"); }, { passive: true });
+    document.addEventListener("pointerleave", () => lamp.classList.remove("on"));
+  }
+
+  /* Marine snow. It falls slowly; when one goes down the page it rises past the glass, as it does past a diver. Near the lamp it shines. */
+  if (!still.matches) {
+    const snow = document.createElement("canvas"), pen = snow.getContext("2d");
+    snow.className = "snow";
+    snow.setAttribute("aria-hidden", "true");
+    document.body.append(snow);
+    let flakes = [], w = 0, h = 0, r = 1;
+    const make = () => {
+      r = Math.min(devicePixelRatio || 1, 1.5);
+      w = snow.width = innerWidth * r;
+      h = snow.height = innerHeight * r;
+      const n = Math.min(240, Math.round(innerWidth * innerHeight / 7000));
+      flakes = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, z: .25 + Math.random() * .75, p: Math.random() * 6.3 }));
+    };
+    make();
+    addEventListener("resize", make);
+    const tick = now => {
+      const y = scrollY;
+      speed += ((y - lastY) - speed) * .2;
+      lastY = y;
+      if (lamp) { lx += (tx - lx) * .14; ly += (ty - ly) * .14; lamp.style.transform = `translate(${lx}px,${ly}px)`; }
+      const t = now / 1000, deep = Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight)), mx = lx * r, my = ly * r, lit = lamp && lamp.classList.contains("on");
+      pen.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += (.18 - Math.max(-40, Math.min(40, speed)) * .55) * f.z * r;
+        f.x += Math.sin(t * .4 + f.p) * .18 * f.z * r;
+        if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; } else if (f.y < -10) { f.y = h + 10; f.x = Math.random() * w; }
+        const d = lit ? Math.hypot(f.x - mx, f.y - my) / (260 * r) : 9, near = Math.max(0, 1 - d), stretch = Math.min(6, Math.abs(speed) * .22) * f.z * r;
+        const a = (.1 + .32 * f.z) * (.6 + .4 * deep) * (.75 + .25 * Math.sin(t * 1.3 + f.p)) + near * .6;
+        pen.fillStyle = near > .05 ? `rgba(255,${Math.round(226 - 20 * near)},${Math.round(170 + 60 * (1 - near))},${a})` : `rgba(190,228,232,${a})`;
+        const size = (.7 + 1.5 * f.z) * r * (1 + near * .8);
+        if (stretch > 2.5) pen.fillRect(f.x - size / 2, f.y - stretch / 2, size, stretch + size);
+        else { pen.beginPath(); pen.arc(f.x, f.y, size, 0, 6.3); pen.fill(); }
+      }
+      if (!document.hidden) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) requestAnimationFrame(tick); });
+  }
+
+  /* The weapons: the rack can be dragged with the mouse, and each weapon tilts toward the hand. */
+  const rack = document.querySelector(".rack");
+  if (rack && fine.matches) {
+    let from = null, left = 0, moved = 0;
+    rack.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button) return; from = e.clientX; left = rack.scrollLeft; moved = 0; });
+    addEventListener("pointermove", e => {
+      if (from === null) return;
+      moved = Math.max(moved, Math.abs(e.clientX - from));
+      if (moved > 6) { rack.classList.add("drag"); rack.scrollLeft = left - (e.clientX - from); }
+    });
+    addEventListener("pointerup", () => { from = null; setTimeout(() => rack.classList.remove("drag"), 0); });
+    rack.addEventListener("click", e => { if (moved > 6) e.preventDefault(); }, true);
+    if (!still.matches) rack.querySelectorAll("a").forEach(a => {
+      a.addEventListener("pointermove", e => {
+        const b = a.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+        a.classList.add("near");
+        a.style.setProperty("--ry", ((x - .5) * 9).toFixed(2) + "deg");
+        a.style.setProperty("--rx", ((.5 - y) * 6).toFixed(2) + "deg");
+        a.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        a.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+      });
+      a.addEventListener("pointerleave", () => { a.classList.remove("near"); a.style.setProperty("--rx", "0deg"); a.style.setProperty("--ry", "0deg"); });
+    });
+  }
+})();
