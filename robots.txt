@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://backinbusinesss.github.io/atlantis-lost-depths/sitemap.xml

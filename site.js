@@ -653,6 +653,8 @@ if (views.length) {
   };
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
+  addEventListener("load", onScroll);
+  addEventListener("pageshow", onScroll);
   onScroll();
 
   /* The lamp in the hand: a warm light that follows the pointer over the whole page. */
@@ -729,5 +731,35 @@ if (views.length) {
       });
       a.addEventListener("pointerleave", () => { a.classList.remove("near"); a.style.setProperty("--rx", "0deg"); a.style.setProperty("--ry", "0deg"); });
     });
+  }
+})();
+
+/* Second pass: bubbles from the hero floor, titles that rise once, and the kinds of change on the development page. */
+(() => {
+  const hero = document.querySelector(".hero");
+  if (hero && !still.matches) {
+    const box = document.createElement("div");
+    box.className = "bubbles";
+    box.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement("i"), s = 4 + Math.random() * 14;
+      b.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;--s:${s.toFixed(1)}px;--t:${(9 + Math.random() * 12).toFixed(1)}s;--d:${(-Math.random() * 20).toFixed(1)}s;--w:${((Math.random() - .5) * 60).toFixed(0)}px`;
+      box.append(b);
+    }
+    hero.insertBefore(box, hero.querySelector(".words"));
+  }
+  const titles = document.querySelectorAll(".home main .head h2,.fight h2,.door h2,.stage h2");
+  if (titles.length && !still.matches && "IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(all => { for (const e of all) if (e.isIntersecting) { e.target.classList.add("risen"); seen.unobserve(e.target); } }, { rootMargin: "0px 0px -12% 0px" });
+    titles.forEach(t => { t.classList.add("rise"); seen.observe(t); });
+  }
+  const kinds = [...document.querySelectorAll(".kinds button")];
+  if (kinds.length) {
+    const log = kinds[0].closest(".log");
+    kinds.forEach(k => k.addEventListener("click", () => {
+      kinds.forEach(o => { o.ariaPressed = String(o === k); });
+      log.querySelectorAll(".changes li").forEach(li => { li.hidden = !!k.dataset.kind && li.dataset.kind !== k.dataset.kind; });
+      log.querySelectorAll(".day").forEach(d => { d.hidden = !d.querySelector("li:not([hidden])"); });
+    }));
   }
 })();
