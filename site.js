@@ -570,7 +570,7 @@ if (views.length) {
     const curtain = document.createElement("div"), line = document.createElement("canvas"), words = document.createElement("p"), hint = document.createElement("small");
     curtain.className = "curtain";
     curtain.setAttribute("aria-hidden", "true");
-    words.textContent = hero.querySelector(".before")?.textContent || "";
+    words.textContent = hero.dataset.breath || "";
     hint.textContent = root.lang === "en" ? "Click to dive" : "Clicca per scendere";
     curtain.append(line, words, hint);
     document.body.append(curtain);
