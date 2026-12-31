@@ -150,6 +150,72 @@
    "type": "Known Issues",
    "text": "Movement and combat are being tuned right now: swimming, dodging and blocking will answer faster in a coming build.",
    "time": 1798630417
+  },
+  {
+   "id": 26,
+   "type": "Changed",
+   "text": "Combat and movement answer faster: attacks, dodges, blocks and swimming react sooner to your input.",
+   "time": 1798681567
+  },
+  {
+   "id": 27,
+   "type": "Changed",
+   "text": "New skin, eyelashes and eyebrows for both bodies, with light that shines through the ears.",
+   "time": 1798681568
+  },
+  {
+   "id": 28,
+   "type": "Changed",
+   "text": "The short beard has a natural line on the cheek.",
+   "time": 1798681568
+  },
+  {
+   "id": 29,
+   "type": "Changed",
+   "text": "Vael Ormenos has a more refined face, and hands that fold properly.",
+   "time": 1798681568
+  },
+  {
+   "id": 30,
+   "type": "Changed",
+   "text": "Aged bronze and gold in the drum room of the Tide Palace.",
+   "time": 1798681568
+  },
+  {
+   "id": 31,
+   "type": "Changed",
+   "text": "The great hall of the Imperial District shows its offerings better, and the lift is properly lit.",
+   "time": 1798681568
+  },
+  {
+   "id": 32,
+   "type": "Fixed",
+   "text": "You can no longer lock on to enemies through walls, and blades stop at stone.",
+   "time": 1798681568
+  },
+  {
+   "id": 33,
+   "type": "Fixed",
+   "text": "Conversations are no longer cut short by a harmless servant standing nearby.",
+   "time": 1798681568
+  },
+  {
+   "id": 34,
+   "type": "Fixed",
+   "text": "Victories over the Marshal and the Bronze Twins are saved at once.",
+   "time": 1798681568
+  },
+  {
+   "id": 35,
+   "type": "Fixed",
+   "text": "One grab attack could not be parried even when you faced it. Now it can.",
+   "time": 1798681568
+  },
+  {
+   "id": 36,
+   "type": "Fixed",
+   "text": "Sheets of sand no longer hang in the water in the deep passage of the Tide Palace.",
+   "time": 1798681568
   }
  ]
 }
