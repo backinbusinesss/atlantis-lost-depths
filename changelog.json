@@ -246,6 +246,24 @@
    "type": "Fixed",
    "text": "After a defeat in the Court of the Trident you no longer wake up inside a statue.",
    "time": 1798688369
+  },
+  {
+   "id": 42,
+   "type": "Added",
+   "text": "Nine armours, light, medium and heavy, each with its own story and its own price. They are earned, never bought.",
+   "time": 1798739626
+  },
+  {
+   "id": 43,
+   "type": "Added",
+   "text": "The equipment menu shows the numbers of an armour or a weapon beside those you are using.",
+   "time": 1798739626
+  },
+  {
+   "id": 44,
+   "type": "Changed",
+   "text": "Hair has been remade: finer strands, softer light and a cleaner hairline.",
+   "time": 1798739626
   }
  ]
 }
