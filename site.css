@@ -572,3 +572,18 @@ html.held{overflow:hidden}
 }
 .fight{overflow-x:clip}
 .hero .before{text-shadow:0 1px 3px rgb(1 9 15/.9),0 0 18px rgb(1 9 15/.8)}
+
+/* creatures by the place where they are met: small, many to a row */
+.zone{display:flex;align-items:baseline;gap:.6em;margin:clamp(34px,5vh,56px) 0 18px;padding-top:14px;border-top:1px solid rgba(214,178,104,.35);color:var(--glow);font-size:clamp(1.25rem,1rem + .9vw,1.75rem)}
+.zone:first-of-type{margin-top:0}
+.zone small{color:var(--mist);font-size:.6em}
+.by-zone ul{gap:clamp(22px,3.4vh,36px) clamp(12px,1.2vw,20px)}
+.by-zone .lit img{aspect-ratio:1/1}
+.by-zone .lit{margin-bottom:10px}
+.by-zone li h3{font-size:clamp(1rem,.9rem + .4vw,1.25rem)}
+.by-zone li p{font-size:.94em;line-height:1.45}
+.shelf#mondo li,.shelf#sistemi li,.shelf#missioni li{grid-column:span 4}
+.shelf#mondo .lit img,.shelf#sistemi .lit img,.shelf#missioni .lit img,.shelf#luoghi .lit img{aspect-ratio:16/10}
+@media (max-width:1100px) and (min-width:761px){.by-zone li,.shelf#armi li,.shelf#boss li,.shelf#personaggi li,.shelf#mondo li,.shelf#sistemi li,.shelf#missioni li{grid-column:span 4}}
+@media (max-width:760px){.by-zone li{grid-column:span 6}.by-zone li p{display:none}.shelf#mondo li,.shelf#sistemi li,.shelf#missioni li{grid-column:span 12}}
+.zone[hidden]{display:none}

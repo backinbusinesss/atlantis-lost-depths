@@ -483,6 +483,7 @@ if (find) {
     let some = false;
     for (const [c, text] of cards) some = !(c.hidden = !words.every(w => text.includes(w))) || some;
     for (const s of shelves) s.hidden = !s.querySelector("li:not([hidden])");
+    for (const z of document.querySelectorAll(".zone")) z.hidden = !z.nextElementSibling.querySelector("li:not([hidden])");
     none.hidden = some;
   };
   find.q.value = new URLSearchParams(location.search).get("q") || "";
