@@ -216,6 +216,36 @@
    "type": "Fixed",
    "text": "Sheets of sand no longer hang in the water in the deep passage of the Tide Palace.",
    "time": 1798681568
+  },
+  {
+   "id": 37,
+   "type": "Added",
+   "text": "The Tribunal of the Registers: a dry hall of glazed tiles in the Imperial District, and those who still write there.",
+   "time": 1798688368
+  },
+  {
+   "id": 38,
+   "type": "Added",
+   "text": "Creature pages in the journal: beat one, and you learn what it is and how to face it.",
+   "time": 1798688369
+  },
+  {
+   "id": 39,
+   "type": "Added",
+   "text": "Choose your own keys and pad buttons in the settings.",
+   "time": 1798688369
+  },
+  {
+   "id": 40,
+   "type": "Balance",
+   "text": "Breath matters now: every blow costs some, and it takes a moment before it comes back. The last dodge always works.",
+   "time": 1798688369
+  },
+  {
+   "id": 41,
+   "type": "Fixed",
+   "text": "After a defeat in the Court of the Trident you no longer wake up inside a statue.",
+   "time": 1798688369
   }
  ]
 }
