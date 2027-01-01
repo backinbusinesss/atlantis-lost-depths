@@ -29,7 +29,7 @@ new ScrollFilm({
 say(0);
 
 // Each scene lies on the one before it and opens from a point: a round window that grows until it is the whole sea.
-const all = [...views.querySelectorAll(".view")], ring = views.querySelector(".ring");
+const all = [...views.querySelectorAll(".scene")], ring = views.querySelector(".ring");
 let waits = false;
 const open = () => {
   waits = false;
